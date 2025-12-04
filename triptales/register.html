@@ -1,0 +1,424 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TripTales — Register</title>
+
+  <style>
+    :root{
+      --bg-hero: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80');
+      --primary: #1f4e8c;
+      --accent: #ff9f43;
+      --muted: #6b7280;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #f3f7fb 0%, #e8f0f7 100%);
+      color:#0b1220;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* header */
+    header{
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .logo{font-weight:700; font-size:1.25rem; letter-spacing:0.6px}
+    nav a{ color: rgba(255,255,255,0.9); text-decoration:none; margin-left:14px; font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    /* hero */
+    .hero{
+      background-image: var(--bg-hero);
+      background-size: cover;
+      background-position: center;
+      min-height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-bottom-left-radius:14px;
+      border-bottom-right-radius:14px;
+      margin:18px;
+      box-shadow: 0 12px 30px rgba(11,17,32,0.08);
+    }
+    .hero .hero-inner{
+      background: linear-gradient(180deg, rgba(6,20,40,0.35), rgba(6,20,40,0.25));
+      padding:28px;
+      border-radius:10px;
+      color:white;
+      text-align:center;
+      max-width:920px;
+      width:100%;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1{margin:0;font-size:28px}
+    .hero p{margin:8px 0 0 0;color:rgba(255,255,255,0.92)}
+
+    /* layout */
+    .container{
+      max-width:1000px;
+      margin: 18px auto;
+      padding: 0 18px;
+    }
+    .card{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:22px;
+      background: white;
+      border-radius:14px;
+      padding:22px;
+      box-shadow: 0 10px 20px rgba(11,17,32,0.06);
+      align-items:start;
+    }
+
+    /* left: form */
+    form { padding:6px 2px; }
+    .h2{ color:var(--primary); font-size:20px; margin:0 0 12px 0; font-weight:700 }
+    .muted { color:var(--muted); font-size:14px; margin-bottom:10px }
+    label { display:block; font-weight:600; margin:10px 0 6px; color:#0b1220 }
+    input[type="text"], input[type="email"], input[type="password"], textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(11,17,32,0.06);
+      font-size:15px;
+      background: #fff;
+    }
+    textarea { min-height:90px; resize:vertical }
+
+    .row { display:flex; gap:12px }
+    .col { flex:1 }
+
+    .small { font-size:13px; color:var(--muted); margin-top:6px }
+
+    .actions { margin-top:16px; display:flex; gap:10px; align-items:center }
+    .btn {
+      background: var(--accent);
+      border: none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      color:#111;
+    }
+    .btn.ghost { background:transparent; border:1px solid rgba(11,17,32,0.06); color:var(--primary) }
+
+    /* right: visual / images */
+    .info {
+      background: linear-gradient(180deg, rgba(31,78,140,0.03), rgba(31,78,140,0.02));
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(11,17,32,0.03);
+    }
+    .avatar-preview {
+      width:100%;
+      height:260px;
+      border-radius:10px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#f6f9fc,#eef6fb);
+      border:1px dashed rgba(11,17,32,0.04);
+    }
+    .avatar-preview img { max-width:100%; max-height:100%; object-fit:cover }
+
+    .sample-images { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap }
+    .sample-images img { width:70px; height:50px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent }
+    .sample-images img:hover, .sample-images img.active { border-color:var(--accent) }
+
+    .info p { margin:8px 0 0 0; color:var(--muted); font-size:14px }
+
+    /* footer small */
+    .note { font-size:13px; color:var(--muted); margin-top:8px }
+
+    /* responsive */
+    @media (max-width:900px){
+      .card { grid-template-columns: 1fr; }
+      .hero{ margin: 18px 6px }
+      .container{ padding: 0 10px }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">TripTales</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="stoary.html">Post Story</a>
+      <a href="login.html">Login</a>
+	<a href="register.html"> Register</a>
+    </nav>
+  </header>
+
+  <section class="hero" role="banner" aria-label="TripTales hero">
+    <div class="hero-inner">
+      <h1>Create your TripTales account</h1>
+      <p>Join the community — share your travel memories with beautiful photos and stories.</p>
+    </div>
+  </section>
+
+  <main class="container" role="main">
+    <article class="card" aria-labelledby="regTitle">
+      <!-- left: form -->
+      <section>
+        <h2 id="regTitle" class="h2">Register</h2>
+        <p class="muted">Create an account to post stories, save favorites, and follow other travelers.</p>
+
+        <form id="registerForm" novalidate>
+          <label for="fullname">Full name *</label>
+          <input id="fullname" name="fullname" type="text" placeholder="e.g., Janani A." required>
+
+          <div class="row">
+            <div class="col">
+              <label for="username">Username *</label>
+              <input id="username" name="username" type="text" placeholder="choose a username" required>
+            </div>
+            <div class="col">
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text" placeholder="City, Country">
+            </div>
+          </div>
+
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+          <div class="row">
+            <div class="col">
+              <label for="password">Password *</label>
+              <input id="password" name="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+            </div>
+            <div class="col">
+              <label for="confirm">Confirm Password *</label>
+              <input id="confirm" name="confirm" type="password" placeholder="Repeat password" minlength="6" required>
+            </div>
+          </div>
+
+          <label for="bio">Short bio</label>
+          <textarea id="bio" name="bio" placeholder="Tell others about your travel style..."></textarea>
+
+          <label>Avatar (choose or upload)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="avatarUrl" type="text" placeholder="Paste image URL (optional)" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(11,17,32,0.06)">
+            <input id="avatarFile" type="file" accept="image/*" style="padding:6px">
+          </div>
+          <p class="small">Tip: Click any sample image to use it as your avatar.</p>
+
+          <div class="actions">
+            <button class="btn" type="submit">Create Account</button>
+            <button class="btn ghost" type="button" id="clearBtn">Clear</button>
+            <div style="flex:1"></div>
+            <a href="login.html" style="text-decoration:none;color:var(--primary);font-weight:700">Already have an account?</a>
+          </div>
+
+          <p id="formMsg" class="note" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- right: preview / images -->
+      <aside class="info" aria-label="Profile preview">
+        <div class="avatar-preview" id="avatarPreview" title="Avatar preview">
+          <!-- default image -->
+          <img id="previewImg" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="Avatar preview">
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:12px; align-items:center;">
+          <img src="https://images.unsplash.com/photo-1508610048659-a06cd25f0d9b?auto=format&fit=crop&w=200&q=60" alt="decor" style="width:56px;height:56px;border-radius:8px;object-fit:cover">
+          <div>
+            <strong>Welcome to TripTales</strong>
+            <p class="small">Pick a friendly avatar and start sharing travel memories.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <small style="font-weight:700;color:var(--muted)">Sample avatars</small>
+          <div class="sample-images" id="sampleImages">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=60" alt="avatar1">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=60" alt="avatar2">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=60" alt="avatar3">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=60" alt="avatar4">
+          </div>
+        </div>
+
+        <p class="note">We only store the profile in your browser for this demo. For real apps, use secure server-side storage and hashed passwords.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer style="text-align:center;padding:18px 8px;color:var(--muted);font-size:14px">
+    © <span id="year"></span> TripTales — Share your travels
+  </footer>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Elements
+    const avatarUrl = document.getElementById('avatarUrl');
+    const avatarFile = document.getElementById('avatarFile');
+    const previewImg = document.getElementById('previewImg');
+    const sampleImages = document.getElementById('sampleImages');
+    const form = document.getElementById('registerForm');
+    const formMsg = document.getElementById('formMsg');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // click sample avatars to select
+    sampleImages.addEventListener('click', (ev) => {
+      if(ev.target.tagName !== 'IMG') return;
+      // mark active
+      Array.from(sampleImages.querySelectorAll('img')).forEach(i => i.classList.remove('active'));
+      ev.target.classList.add('active');
+      const src = ev.target.src;
+      previewImg.src = src;
+      avatarUrl.value = src;
+    });
+
+    // when avatar URL changes, update preview
+    avatarUrl.addEventListener('change', () => {
+      const url = avatarUrl.value.trim();
+      if(url) previewImg.src = url;
+    });
+
+    // when uploading a file, preview it (FileReader -> dataURL)
+    avatarFile.addEventListener('change', (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        previewImg.src = e.target.result;
+        avatarUrl.value = ''; // clear URL to show file preview is used
+        // remove active classes from sample images
+        Array.from(sampleImages.querySelectorAll('img')).forEach(i => i.classList.remove('active'));
+      }
+      reader.readAsDataURL(f);
+    });
+
+    // Basic email check
+    function validEmail(e){ return /\S+@\S+\.\S+/.test(e) }
+
+    // Simple user storage in localStorage (demo only)
+    function saveUser(user){
+      // get existing users
+      const key = 'triptales.users';
+      let arr = [];
+      try { arr = JSON.parse(localStorage.getItem(key)) || []; } catch(e) { arr = []; }
+      // check unique username/email
+      const exists = arr.some(u => u.username === user.username || u.email === user.email);
+      if(exists) return { ok:false, msg:'Username or email already registered.' };
+      arr.push(user);
+      localStorage.setItem(key, JSON.stringify(arr));
+      return { ok:true };
+    }
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      formMsg.textContent = '';
+      const fullname = document.getElementById('fullname').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+      const bio = document.getElementById('bio').value.trim();
+
+      // decide avatar: if previewImg src is a dataURL (uploaded) or an URL typed/selected
+      const avatar = previewImg.src || '';
+
+      // validations
+      if(!fullname || !username || !email || !password || !confirm){
+        formMsg.textContent = 'Please fill all required fields marked with *';
+        return;
+      }
+      if(!validEmail(email)){
+        formMsg.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if(password.length < 6){
+        formMsg.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+      if(password !== confirm){
+        formMsg.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      // build user object (DO NOT store plain passwords in real apps)
+      const user = {
+        id: Date.now(),
+        fullname, username, location, email,
+        password, // demo only — insecure
+        bio, avatar, created: new Date().toISOString()
+      };
+
+      const res = saveUser(user);
+      if(!res.ok){
+        formMsg.textContent = res.msg;
+        return;
+      }
+
+      // feedback
+      formMsg.style.color = 'green';
+      formMsg.textContent = 'Account created successfully ✅ You can now login.';
+      form.reset();
+      avatarFile.value = '';
+      // keep preview to default to avoid blank
+      // (optionally redirect to login page)
+      setTimeout(()=> {
+        // redirect to login.html if exists
+        if(confirm('Account created. Go to login page now?')) {
+          window.location.href = 'login.html';
+        } else {
+          formMsg.textContent = '';
+          formMsg.style.color = '';
+        }
+      }, 300);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      form.reset();
+      avatarFile.value = '';
+      previewImg.src = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60';
+      Array.from(sampleImages.querySelectorAll('img')).forEach(i => i.classList.remove('active'));
+      formMsg.textContent = '';
+    });
+  </script>
+
+</body>
+</html>
+
+
+---
+
+Notes & next steps
+
+This demo stores user records in localStorage with plain passwords (only for learning). For any real project, use a secure server and hashed passwords (bcrypt), and never store credentials in the browser.
+
+I can also:
+
+Create a matching login.html that verifies credentials against the stored users.
+
+Split the CSS/JS into separate files.
+
+Add server-side examples (Node/Express + MongoDB) for real registration.
+
+Provide a ZIP of the full site with index.html, blog.html, post.html, login.html, register.html.
+
+
+
+Which of those would you like next?

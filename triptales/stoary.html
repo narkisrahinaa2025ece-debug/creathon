@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripTales - Travel Blog</title>
+
+<style>
+/* ------------ GLOBAL THEME ------------- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1350&q=80')
+                no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+/* ------------ HEADER ------------- */
+header {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav {
+    margin-top: 10px;
+}
+nav a {
+    color: #ffda9e;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+nav a:hover { color: #fff; }
+
+/* ------------ MAIN CARD ------------- */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: rgba(0,0,0,0.60);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* ------------ FORM ------------- */
+label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+textarea { height: 120px; }
+
+/* ------------ BUTTON ------------- */
+button {
+    background: #ff9f43;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+}
+button:hover { background: #ffa952; }
+
+/* ------------ STORY CARD ------------- */
+.post {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+.post img {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 0 10px black;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    🌍 TripTales – Travel Stories  
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+	<a href="blog.html">Blog</a>
+
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Write Your Travel Story ✈</h2>
+
+    <form id="blogForm">
+        <label>Story Title *</label>
+        <input type="text" id="title" placeholder="Trip to Ooty">
+
+        <label>Image URL (optional)</label>
+        <input type="text" id="image" placeholder="https://example.com/image.jpg">
+
+        <label>Your Story *</label>
+        <textarea id="story" placeholder="Write about your beautiful experience..."></textarea>
+
+        <button type="submit">Post Story</button>
+    </form>
+
+    <h2 style="margin-top:40px;">📌 Posted Stories</h2>
+    <div id="posts"></div>
+</div>
+
+<footer>
+    © 2025 TripTales | Designed with HTML5 + CSS + JavaScript
+</footer>
+
+<script>
+document.getElementById("blogForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let title = document.getElementById("title").value.trim();
+    let image = document.getElementById("image").value.trim();
+    let story = document.getElementById("story").value.trim();
+
+    if (title === "" || story === "") {
+        alert("Title and Story cannot be empty!");
+        return;
+    }
+
+    let postBox = document.createElement("div");
+    postBox.className = "post";
+
+    let html = `<h3>${title}</h3>
+                <p>${story}</p>`;
+
+    if (image !== "") {
+        html += <img src="${image}" alt="Travel Image">;
+    }
+
+    postBox.innerHTML = html;
+    document.getElementById("posts").prepend(postBox);
+
+    document.getElementById("blogForm").reset();
+});
+</script>
+
+</body>
+</html>
